@@ -1,0 +1,11 @@
+from openai import OpenAI
+client = OpenAI(
+    api_key="你的MiMo_API_Key", 
+    base_url="https://api.xiaomimimo.com/v1"
+)
+resp = client.chat.completions.create(
+    model="mimo-v2.5",  # 或 mimo-v2.5-pro
+    messages=[{"role":"user","content":"写一个经典武侠故事的分镜"}],
+    max_tokens=2048, temperature=0.7
+)
+print(resp.choices[0].message.content)

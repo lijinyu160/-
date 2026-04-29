@@ -1,0 +1,6 @@
+from diffusers import ControlNetModel, StableDiffusionControlNetPipeline
+cn = ControlNetModel.from_pretrained("lllyasviel/sd-controlnet-openpose")
+pipe_cn = StableDiffusionControlNetPipeline.from_pretrained("runwayml/stable-diffusion-v1-5", controlnet=cn)
+poses = Image.open("pose_movement.png")  # 由动作规划提供的姿势草图
+frame = pipe_cn(prompt="古装侠客拔剑，英气十足", image=poses, num_inference_steps=30).images[0]
+frame.save("action1.png")

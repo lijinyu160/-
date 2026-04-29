@@ -1,0 +1,11 @@
+prompt = (
+    "你是一位武侠小说作家，写一个国风武侠动画的开场桥段。"
+    "描述包括：主人公姓名、身份、背景环境及第一段对话。"
+)
+resp = client.chat.completions.create(
+    model="mimo-v2.5",
+    messages=[{"role":"user","content": prompt}],
+    max_tokens=512
+)
+script = resp.choices[0].message.content
+print(script)

@@ -1,0 +1,9 @@
+from seedance_api import SeedanceAPI
+api = SeedanceAPI(api_key="YOUR_KEY")
+# 文本转视频示例（支持@character标记角色）
+task = api.text_to_video(
+    prompt="江湖中侠客单刀赴会，背景泛着夕阳",
+    aspect_ratio="16:9", duration=6, quality="standard"
+)
+result = api.wait_for_completion(task["request_id"])
+video_url = result["outputs"][0]  # 生成视频链接

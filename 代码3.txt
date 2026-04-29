@@ -1,0 +1,5 @@
+from moviepy.editor import ImageSequenceClip, AudioFileClip
+clip = ImageSequenceClip("frames", fps=24)
+audio = AudioFileClip("audio/combined.wav")
+video = clip.set_audio(audio)
+video.write_videofile("output.mp4", codec='libx264')

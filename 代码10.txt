@@ -1,0 +1,7 @@
+from openai import OpenAI
+tts_client = OpenAI(api_key="你的MiMo_API_Key", base_url="https://api.xiaomimimo.com/v1")
+speech = tts_client.audio.create(
+    model="mimo-v2-tts", text="我是峨眉派掌门弟子，拜见师傅", voice="zh-CN-XiaoyiNeural"
+)
+with open("dialogue1.wav","wb") as f:
+    f.write(speech.audio_data)

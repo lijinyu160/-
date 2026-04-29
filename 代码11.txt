@@ -1,0 +1,5 @@
+# 合成单段镜头视频
+ffmpeg -loop 1 -t 3 -i scene1.png -i action1.png -filter_complex "[0][1]blend=all_mode='overlay'" \
+    -i dialogue1.wav -c:v libx264 -c:a aac scene1_out.mp4
+# 合并镜头视频
+ffmpeg -f concat -safe 0 -i scenes.txt -c copy final_video.mp4

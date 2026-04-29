@@ -1,0 +1,4 @@
+prompt = "请将以下情节分解为3个镜头，描述镜头的画面内容和角色动作：\n" + script_segment
+resp = client.chat.completions.create(model="mimo-v2.5", messages=[{"role":"user","content": prompt}])
+storyboard = resp.choices[0].message.content
+print(storyboard)
